@@ -29,7 +29,10 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Android SDK, NDK and CMake
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
+        uses: android-actions/setup-android@v3
+        with:
+          log-accepted-android-sdk-licenses: false
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;28.2.13676358 cmake;3.22.1'
       - name: Catalog and prompt tests
         shell: bash
         run: |
