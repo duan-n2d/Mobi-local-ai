@@ -1,5 +1,11 @@
 # Changelog
 
+## Android v0.1.0 Preview — Standalone APK source
+
+- Native Android ARM64 UI + pinned llama.cpp JNI; no Termux dependency.
+- Qwen3 1.7B/4B/8B catalog downloads, resume and SHA-256 verification, model lifecycle and local CPU chat.
+- Initial APK build/sign/release workflow; hardware validation and long-term signing remain pending.
+
 ## v0.2.0 — Resource-aware Android runtime
 
 - CPU stays default; independent experimental Vulkan build and explicit device probe.

@@ -7,3 +7,13 @@ __pycache__/
 .env
 dist/
 *.zip
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/.cxx/
+android/app/src/main/cpp/llama.cpp/
+android/app/src/main/assets/llama.cpp-LICENSE.txt
+android/app/src/main/assets/third-party-licenses/
+*.jks
+*.keystore
+*.apk

@@ -1,0 +1,29 @@
+{
+  "fast": {
+    "name": "Qwen3 1.7B Q4_K_M",
+    "repo": "ggml-org/Qwen3-1.7B-GGUF",
+    "file": "Qwen3-1.7B-Q4_K_M.gguf",
+    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+    "size_gb": 1.28,
+    "context": 4096,
+    "min_available_mib": 2500
+  },
+  "balanced": {
+    "name": "Qwen3 4B Q4_K_M",
+    "repo": "ggml-org/Qwen3-4B-GGUF",
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "ab27b9bfa375a178d6cba48f3ad892b94b7739659dcc7aae8058ce0ffed6b328",
+    "size_gb": 2.5,
+    "context": 4096,
+    "min_available_mib": 4200
+  },
+  "deep": {
+    "name": "Qwen3 8B Q4_K_M",
+    "repo": "Qwen/Qwen3-8B-GGUF",
+    "file": "Qwen3-8B-Q4_K_M.gguf",
+    "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "size_gb": 5.03,
+    "context": 2048,
+    "min_available_mib": 7000
+  }
+}

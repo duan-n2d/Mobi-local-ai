@@ -126,8 +126,17 @@ class Supervisor:
                 proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=log,
                                         stderr=subprocess.STDOUT, start_new_session=True)
             try:
-                identity = process_identity(proc.pid)
-                if identity is None or not identity.get("command"):
+                # /proc/<pid>/cmdline may briefly be empty just after an exec,
+                # especially when launching a shebang script. Never record a
+                # partial identity; give the process a short bounded window.
+                identity = None
+                identity_deadline = time.monotonic() + 2
+                while proc.poll() is None and time.monotonic() < identity_deadline:
+                    identity = process_identity(proc.pid)
+                    if identity is not None and identity.get("command"):
+                        break
+                    time.sleep(0.025)
+                if identity is None or not identity.get("command") or proc.poll() is not None:
                     raise ValueError("Server exited before its process identity could be verified.")
                 record = {"pid": proc.pid, "identity": identity, "boot_id": boot_id(),
                           "port": plan.port, "profile": plan.profile, "backend": plan.backend,

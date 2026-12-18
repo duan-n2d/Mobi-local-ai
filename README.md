@@ -4,7 +4,14 @@ A private, offline-first AI runtime starting with **OnePlus Ace 5 (Snapdragon 8 
 
 **v0.2.0 · CPU-first Android runtime with experimental Vulkan GPU acceleration, resource planning, managed lifecycle, and benchmark reports. No root, no cloud API key.** Termux + llama.cpp + Python standard library + SQLite.
 
-## Installation on the phone
+## Standalone Android APK (preview)
+
+An ARM64 native Android app is now available as a separate build under [android/](android/).
+The Android preview is built and published by the dedicated [APK release workflow](.github/workflows/android-preview.yml). Check [GitHub Releases](https://github.com/duan-n2d/Mobi-local-ai/releases) for the signed APK and SHA-256 when the build succeeds.
+
+See [Android instructions and device checklist](android/README.md). The originally supported Termux runtime remains below.
+
+## Installation on the phone (Termux)
 
 1. Install [Termux](https://github.com/termux/termux-app) from its official distribution. Do not mix APKs from different signing sources.
 2. Open Termux. Keep the phone cool and Termux in the foreground during compilation. Allow several GB of free storage (additional space for model files).
