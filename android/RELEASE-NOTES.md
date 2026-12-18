@@ -1,14 +1,13 @@
-## Android preview v0.1.0
+## Android preview v0.1.1 — Chat-first UI + local conversation memory
 
-Native on-device AI for Android ARM64, initially targeting OnePlus Ace 5 (12 GB physical RAM).
+- A compact toolbar and a dedicated Model Settings screen give conversation and the keyboard most of the screen.
+- Assistant replies render as native Markdown: headings, emphasis, lists, quotes, inline code, fenced code blocks and GFM tables. Copy preserves original Markdown. No WebView, image loading or external link opening.
+- Download & load combines the model steps and returns to chat after successful load. The 1.7B model is now the default selection. Draft text is editable even before a model is loaded; sending requires an active model.
+- Settings navigation does not interrupt inference or clear the existing chat. Selecting another model does not disable the currently loaded model.
+- Persistent private SQLite conversation history, new chat and chat history navigation, with confirmed deletion of all saved conversations in Settings.
+- Token-budgeted context combines recent conversation turns and lexical recall of relevant older turns from the same conversation. The context is still 4096 tokens (2048 on Deep); no promise of unlimited recall, cross-chat recall, or semantic embeddings.
+- Existing CPU-only llama.cpp runtime, SHA-256 model verification and RAM/battery checks. Response cap increased to 512 tokens; longer replies can take more time.
 
-- No Termux, root, account, local server, or cloud API key.
-- Download Qwen3 1.7B / 4B / 8B Q4_K_M catalog models from Hugging Face; resume and verify SHA-256.
-- CPU-only native inference through a pinned llama.cpp JNI library.
-- Model load/unload, RAM/battery checks, cancellation and session chat.
+**Installation:** This preview uses the distinct package `dev.duann2d.mobilocalai.chat` (launcher name **Mobi Local AI Chat**). It installs alongside v0.1.0 without removing its downloaded models. Android application-private storage is separate; download a model again in the new preview. Do not uninstall the old app just to try this release. The APK still uses a one-time preview signing certificate; persistent release signing and migration are not configured.
 
-Install the APK on an Android 9+ ARM64 phone. Use Wi-Fi for the initial model download and start with **Fast (1.7B)** for the first smoke test, then Balanced (4B).
-
-The APK is non-debuggable and signed with a one-time preview certificate. Its SHA-256 is provided. A future APK signed with a different certificate cannot upgrade this install in place; uninstalling deletes app-private downloaded models and chat data. Stable release signing is not configured yet.
-
-**Preview, not a device-certified release.** Actual Ace 5 load, latency, battery, thermals, and offline operation need to be validated. GPU/NPU acceleration, persistent chat history, external GGUF import, vector RAG, and voice are not included in this APK. Termux CLI v0.2.0 remains available in the repository.
+**Validation:** The earlier v0.1.0 was reported running on OnePlus Ace 5 with Qwen3 1.7B. This new UI must be smoke-tested on hardware, including Markdown, keyboard resizing, settings navigation and cancellation. Wide tables may be cramped on narrow phones. Mermaid, LaTeX, syntax highlighting, cross-chat memory and semantic recall are not included.

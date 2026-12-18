@@ -6,7 +6,7 @@ A private, offline-first AI runtime starting with **OnePlus Ace 5 (Snapdragon 8 
 
 ## Standalone Android APK (preview)
 
-An ARM64 native Android app is now available as a separate build under [android/](android/).
+An ARM64 native Android app is now available as a separate build under [android/](android/). Android v0.1.1 introduces a compact chat-first UI, Markdown previews, private persistent conversations and token-budgeted lexical memory. The v0.1.1 preview installs alongside v0.1.0; it does not overwrite its private model files.
 The Android preview is built and published by the dedicated [APK release workflow](.github/workflows/android-preview.yml). Check [GitHub Releases](https://github.com/duan-n2d/Mobi-local-ai/releases) for the signed APK and SHA-256 when the build succeeds.
 
 See [Android instructions and device checklist](android/README.md). The originally supported Termux runtime remains below.

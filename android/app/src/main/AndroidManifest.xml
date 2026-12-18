@@ -5,6 +5,7 @@
         android:icon="@drawable/ic_mobi"
         android:theme="@style/AppTheme"
         android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
         android:usesCleartextTraffic="false"
         android:supportsRtl="true">
         <activity android:name=".MainActivity"

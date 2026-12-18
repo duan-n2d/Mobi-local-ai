@@ -11,12 +11,16 @@ final class NativeEngine implements AutoCloseable {
     private static native void destroy(long handle);
     private static native void unloadNative(long handle);
     private static native void loadNative(long handle, byte[] path, int context);
+    private static native int countTokensNative(long handle, byte[] prompt);
     private static native byte[] generateNative(long handle, byte[] prompt, int maxTokens, int threads);
 
     synchronized void cancel() { if (handle != 0) setCancelled(handle, true); }
     synchronized void resetCancel() { if (handle != 0) setCancelled(handle, false); }
     void load(String path, int context) {
         loadNative(handle, path.getBytes(StandardCharsets.UTF_8), context);
+    }
+    int countTokens(String prompt) {
+        return countTokensNative(handle, prompt.getBytes(StandardCharsets.UTF_8));
     }
     String generate(String prompt, int maxTokens, int threads) {
         byte[] result = generateNative(handle, prompt.getBytes(StandardCharsets.UTF_8), maxTokens, threads);

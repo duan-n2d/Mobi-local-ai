@@ -1,5 +1,13 @@
 # Changelog
 
+## Android v0.1.1 Preview — Chat-first UI + local conversation memory
+
+- Dedicated model Settings and compact chat toolbar, draft composition before load, automatic load after download.
+- Native Markdown previews (headings, emphasis, lists, quotes, code, tables) and copy original Markdown.
+- Separate preview package for side-by-side installation; existing v0.1.0 model files are preserved in the old app.
+- Private persistent SQLite chats, session switching, token-budgeted recent history and lexical recall.
+- Increased response cap to 512 tokens. Hardware layout, recall quality and stable signing remain validation gates.
+
 ## Android v0.1.0 Preview — Standalone APK source
 
 - Native Android ARM64 UI + pinned llama.cpp JNI; no Termux dependency.

@@ -99,6 +99,20 @@ Java_dev_duann2d_mobilocalai_NativeEngine_loadNative(JNIEnv *env, jclass, jlong 
         s.context = context;
     } catch (const std::exception &e) { fail(env, e.what()); }
 }
+extern "C" JNIEXPORT jint JNICALL
+Java_dev_duann2d_mobilocalai_NativeEngine_countTokensNative(JNIEnv *env, jclass, jlong handle, jbyteArray prompt) {
+    try {
+        auto &s = session(handle);
+        check_cancel(s);
+        if (!s.model) throw std::runtime_error("Load a model first");
+        auto input = bytes(env, prompt);
+        if (input.empty() || input.size() > 65536) throw std::runtime_error("Prompt is too long");
+        std::vector<llama_token> tokens(static_cast<size_t>(s.context));
+        auto n = llama_tokenize(llama_model_get_vocab(s.model), input.data(), static_cast<int>(input.size()),
+                                tokens.data(), static_cast<int>(tokens.size()), false, true);
+        return n < 0 ? -n : n;
+    } catch (const std::exception &e) { fail(env, e.what()); return 0; }
+}
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_dev_duann2d_mobilocalai_NativeEngine_generateNative(JNIEnv *env, jclass, jlong handle,
                                                        jbyteArray prompt, jint max_tokens, jint threads) {
@@ -115,7 +129,7 @@ Java_dev_duann2d_mobilocalai_NativeEngine_generateNative(JNIEnv *env, jclass, jl
         std::vector<llama_token> tokens(static_cast<size_t>(s.context));
         auto n = llama_tokenize(vocab, input.data(), static_cast<int>(input.size()), tokens.data(),
                                 static_cast<int>(tokens.size()), false, true);
-        if (n <= 0 || n + max_tokens > s.context) throw std::runtime_error("Conversation exceeds context; start a new chat.");
+        if (n <= 0 || n + max_tokens > s.context) throw std::runtime_error("Conversation exceeds context; try a shorter message.");
         tokens.resize(static_cast<size_t>(n));
         auto cp = llama_context_default_params();
         cp.n_ctx = s.context;
