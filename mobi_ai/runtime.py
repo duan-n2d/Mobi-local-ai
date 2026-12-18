@@ -78,38 +78,23 @@ def download(profile: str) -> Path:
 
 
 def server_args(profile: str, port: int, threads: int, context: int | None = None,
-                gpu_layers: int = 0, thinking: bool = False) -> list[str]:
+                gpu_layers: int = 0, thinking: bool = False, *, binary: Path | None = None,
+                device: str = "none", model: Path | None = None) -> list[str]:
     if not 1 <= port <= 65535 or not 1 <= threads <= 8:
         raise ValueError("Port must be 1–65535 and threads 1–8.")
-    if gpu_layers < 0:
-        raise ValueError("GPU layers must be nonnegative.")
+    if not 0 <= gpu_layers <= 999:
+        raise ValueError("GPU layers must be 0–999.")
+    if (device == "none" and gpu_layers != 0) or (device != "none" and gpu_layers == 0):
+        raise ValueError("GPU layer count and compute device do not match.")
     ctx = CATALOG[profile]["context"] if context is None else context
     if ctx < 512 or ctx > CATALOG[profile]["context"]:
         raise ValueError("Context must be 512 to the profile limit.")
     return [
-        str(BINARY), "-m", str(model_path(profile)), "--alias", profile,
+        str(binary or BINARY), "-m", str((model or model_path(profile)).resolve()), "--alias", profile,
         "--host", "127.0.0.1", "--port", str(port), "-t", str(threads),
-        "-c", str(ctx), "-np", "1", "-ngl", str(gpu_layers),
+        "-c", str(ctx), "-np", "1", "--device", device, "-ngl", str(gpu_layers),
         "--reasoning", "on" if thinking else "off"
     ]
-
-
-def start_server(profile: str, port: int, threads: int, context: int | None,
-                 gpu_layers: int, thinking: bool, allow_low_memory: bool = False) -> None:
-    if not BINARY.is_file():
-        raise ValueError(f"llama-server not found at {BINARY}. Run bash scripts/bootstrap-termux.sh.")
-    path = model_path(profile)
-    if not is_gguf(path):
-        raise ValueError(f"Model missing or invalid. Run python -m mobi_ai download {profile}.")
-    available = meminfo().get("MemAvailable")
-    floor = CATALOG[profile]["min_available_mib"]
-    if available is not None and available < floor and not allow_low_memory:
-        raise ValueError(f"Only {available} MiB available (recommend {floor} MiB). Close apps or use fast.")
-    if available is None:
-        print("Warning: available physical RAM could not be measured.", flush=True)
-    argv = server_args(profile, port, threads, context, gpu_layers, thinking)
-    print(f"Starting {profile} at http://127.0.0.1:{port} (Ctrl-C to stop)", flush=True)
-    os.execv(str(BINARY), argv)
 
 
 def doctor() -> dict:

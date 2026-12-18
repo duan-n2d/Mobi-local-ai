@@ -37,3 +37,18 @@ End-to-end completion tokens/s includes local HTTP overhead and prompt processin
 3. **Backend comparison:** a compatible llama.cpp Vulkan/OpenCL build, power and thermals measured against CPU. No automatic GPU or NPU performance assumptions.
 4. **Personal knowledge:** local multilingual embedding model, bounded vector index, encryption/export/delete controls; PDF extraction and OCR.
 5. **Agent tools:** allowlisted Android intents, confirmations for side effects, MCP adapters with explicit permissions.
+
+## v0.2 acceptance checklist: backend + resource manager
+
+- [ ] Run `python -m mobi_ai doctor`: confirm physical RAM separately from swap/extended RAM.
+- [ ] Download fast and balanced, inspect `plan auto` under varying RAM pressure after closing/opening apps.
+- [ ] Start CPU in the foreground, check `status`, Ctrl+C, then confirm stopped.
+- [ ] Start a managed background CPU server, attempt duplicate start (must reject), then stop.
+- [ ] Build Vulkan separately; `vulkaninfo --summary` and `python -m mobi_ai devices` must identify a compatible physical Vulkan device.
+- [ ] Inspect `plan balanced --backend vulkan --gpu-layers 8`; if blocked, keep CPU.
+- [ ] Benchmark CPU and Vulkan using the same model, context, threads, revision, prompt/max tokens and comparable cool-down.
+- [ ] Verify server logs show the intended device and requested layer offload. These are runtime diagnostics, not a substitute for measured acceleration.
+- [ ] Repeat with the phone unplugged under normal conditions and report any missing telemetry, crash or ColorOS termination. Never disable thermal protection.
+- [ ] If Vulkan is unstable, restart CPU explicitly. Do not assume GPU is faster than CPU.
+
+No actual Ace 5 GPU result is recorded as of v0.2.0. Battery temperature and RAM gates are checked at launch and before benchmark requests when readable; normal chat does not continuously poll battery temperature. Use short trials, keep the phone cool and monitor manually.
